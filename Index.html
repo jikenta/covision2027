@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prince Chukwudi Onyekwere | House of Representatives 2027 | Ahiazu / Ezinihitte Mbaise</title>
 <meta name="description" content="Prince Chukwudi Onyekwere - NDC Candidate for House of Representatives 2027, Ahiazu/Ezinihitte Mbaise Federal Constituency. Service to Humanity, Building a Better Nigeria for All.">
+<link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
@@ -723,15 +724,218 @@
     max-width:280px;
   }
   .toast.show { transform:translateX(0); opacity:1; }
+
+  /* ═════════ ADDITIONS: local images, manifesto, vote, gallery, downloads ═════════ */
+  .ic { width:1.25em; height:1.25em; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; vertical-align:-0.22em; }
+  .ic-sm { width:16px; height:16px; }
+
+  /* ── Nav: portrait logo + room for 9 links ── */
+  .nav-logo-box { width:38px; height:50px; border:1px solid var(--gold); border-radius:5px; background:var(--ndc-blue); }
+  .nav-logo-box img { width:100%; height:100%; object-fit:cover; display:block; }
+  .nav-links { gap:22px; }
+  .nav-links a { font-size:12px; letter-spacing:.9px; }
+  @media (max-width:1180px) {
+    .nav-links, .nav-cta { display:none; }
+    .hamburger { display:flex; }
+    .mobile-menu { display:block; }
+  }
+
+  /* ── Hero portrait (cut-out on navy) ── */
+  .hero-photo-frame::before {
+    right:auto; top:auto; left:50%; bottom:4%; width:94%; height:auto; aspect-ratio:1;
+    transform:translateX(-50%);
+    border:2px solid rgba(201,168,76,.5); border-radius:50%;
+    background:radial-gradient(circle at 50% 35%, rgba(61,86,201,.6), rgba(26,39,112,0) 68%);
+  }
+  .hero-photo-frame img.hero-portrait {
+    display:block; width:100%; height:auto; border-radius:0; filter:none;
+    -webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent);
+            mask-image:linear-gradient(to bottom,#000 84%,transparent);
+  }
+  .ndc-logo-overlay { width:58px; height:auto; padding:3px; top:12px; right:6px; }
+  .ndc-logo-overlay img { display:block; width:100%; height:auto; border-radius:5px; filter:none; }
+
+  /* ── About card ── */
+  .about-card {
+    background:linear-gradient(155deg,var(--ndc-deep) 0%,var(--ndc-blue) 75%);
+    border-radius:14px; padding:30px 30px 0; position:relative;
+    box-shadow:0 20px 60px rgba(43,63,160,.25);
+  }
+  .about-card::before {
+    content:""; position:absolute; inset:0; border-radius:14px; pointer-events:none; opacity:.55;
+    background:linear-gradient(115deg,transparent 52%,rgba(224,24,45,.9) 52%,rgba(224,24,45,.9) 62%,rgba(255,255,255,.12) 62%);
+  }
+  .about-card img { position:relative; display:block; width:100%; max-width:420px; height:auto; margin:0 auto; border-radius:0; box-shadow:none; }
+  .about-card .about-img-badge { z-index:3; }
+  .constituency-art { display:block; width:100%; max-width:420px; height:auto; margin:6px 0 4px; }
+
+  /* ── Three commitments: illustration header ── */
+  .pillar-art { display:block; width:calc(100% + 56px); max-width:none; height:auto; margin:-36px -28px 22px; }
+
+  /* ── Manifesto tabs + panels ── */
+  #manifesto { background:var(--white); }
+  #manifesto .agenda-tab { font-size:12px; padding:14px 6px; letter-spacing:.6px; }
+  .agenda-content.mf-panel.active { grid-template-columns:minmax(230px,.8fr) 2fr; gap:24px; align-items:stretch; }
+  .mf-head {
+    background:linear-gradient(160deg,var(--ndc-deep),var(--ndc-blue)); color:#fff;
+    border-radius:12px; padding:30px 26px; display:flex; flex-direction:column; gap:10px;
+    justify-content:flex-end; min-height:220px; position:relative; overflow:hidden;
+  }
+  .mf-head::after { content:""; position:absolute; right:-40px; top:-40px; width:160px; height:160px; border-radius:50%; background:rgba(201,168,76,.18); }
+  .mf-head > * { position:relative; z-index:1; }
+  .mf-head .ic { width:46px; height:46px; color:var(--gold-light); }
+  .mf-head h3 { font-family:'Playfair Display',serif; font-size:24px; line-height:1.15; }
+  .mf-head span { font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--gold-light); font-weight:700; }
+  .mf-list { list-style:none; display:grid; gap:12px; margin:0; padding:0; align-content:start; }
+  .mf-list li {
+    background:var(--off-white); border-left:4px solid var(--ndc-blue); border-radius:8px;
+    padding:16px 18px 16px 20px; font-size:15px; line-height:1.65; color:#2c3157; transition:all .2s;
+  }
+  .mf-list li:hover { border-left-color:var(--ndc-red); transform:translateX(4px); }
+  .mf-list strong { color:var(--ndc-deep); }
+
+  /* ── Plan block + flyer pages ── */
+  .plan-block {
+    display:grid; grid-template-columns:minmax(240px,.8fr) 1.4fr; gap:44px; align-items:center;
+    margin-top:70px; background:var(--off-white); border:1px solid var(--light-border);
+    border-radius:16px; padding:36px;
+  }
+  .plan-cover img { display:block; width:100%; height:auto; border-radius:8px; box-shadow:0 18px 50px rgba(26,39,112,.25); cursor:zoom-in; }
+  .plan-body h3 { font-family:'Playfair Display',serif; font-size:clamp(24px,3vw,34px); color:var(--ndc-deep); line-height:1.15; margin-bottom:18px; }
+  .pillar-list { list-style:none; counter-reset:p; display:grid; grid-template-columns:1fr 1fr; gap:10px 22px; margin:0 0 20px; padding:0; }
+  .pillar-list li { counter-increment:p; display:flex; gap:12px; align-items:flex-start; font-size:14px; line-height:1.5; color:#2c3157; }
+  .pillar-list li::before { content:counter(p,decimal-leading-zero); font-family:'Bebas Neue',sans-serif; font-size:22px; line-height:1; color:var(--ndc-red); letter-spacing:1px; min-width:28px; }
+  .plan-extra { font-size:13px; color:var(--mid); line-height:1.7; margin-bottom:22px; }
+  .plan-actions { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn-ghost {
+    color:var(--ndc-blue); border:2px solid var(--ndc-blue); padding:14px 28px; border-radius:4px;
+    font-weight:700; font-size:14px; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none;
+    display:inline-flex; gap:8px; align-items:center; transition:all .25s;
+  }
+  .btn-ghost:hover { background:var(--ndc-blue); color:#fff; }
+  .flyer-pages { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:28px auto 0; max-width:900px; scroll-margin-top:90px; }
+  .flyer-pages figure { margin:0; cursor:zoom-in; }
+  .flyer-pages img { display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--light-border); box-shadow:0 10px 36px rgba(26,39,112,.18); }
+  .flyer-pages figcaption { text-align:center; font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--mid); margin-top:10px; }
+
+  /* ── Vote / ballot ── */
+  #vote { background:linear-gradient(135deg,var(--dark) 0%,var(--ndc-deep) 100%); color:#fff; position:relative; overflow:hidden; }
+  #vote .section-title { color:#fff; }
+  #vote .section-label { color:var(--gold); }
+  #vote .divider { background:linear-gradient(90deg,var(--gold),var(--ndc-red)); }
+  .vote-grid { display:grid; grid-template-columns:minmax(240px,.8fr) 1.2fr; gap:56px; align-items:center; max-width:1200px; margin:0 auto; }
+  .vote-poster { cursor:zoom-in; }
+  .vote-poster img { display:block; width:100%; height:auto; border-radius:10px; border:3px solid rgba(255,255,255,.9); box-shadow:0 24px 60px rgba(0,0,0,.45); }
+  .vote-steps { list-style:none; counter-reset:s; display:grid; gap:14px; margin:22px 0 26px; padding:0; }
+  .vote-steps li { counter-increment:s; display:flex; gap:16px; align-items:flex-start; font-size:16px; line-height:1.6; color:rgba(255,255,255,.88); }
+  .vote-steps li::before { content:counter(s); flex:0 0 36px; height:36px; border-radius:50%; background:var(--ndc-red); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .vote-steps strong { color:var(--gold-light); }
+  .ballot-card { background:#fff; border-radius:12px; padding:10px; max-width:520px; cursor:zoom-in; }
+  .ballot-card img { display:block; width:100%; height:auto; border-radius:6px; }
+  .ballot-card small { display:block; color:var(--mid); font-size:12px; line-height:1.5; padding:8px 6px 2px; }
+
+  /* ── Gallery: masonry with real aspect ratios + lightbox ── */
+  .gallery-grid { display:block; columns:3 260px; column-gap:16px; max-width:1200px; margin:0 auto; }
+  .g-item { display:block; aspect-ratio:auto; break-inside:avoid; margin:0 0 16px; cursor:zoom-in; }
+  .g-item img { display:block; width:100%; height:auto; }
+  .g-item figcaption {
+    position:absolute; left:0; right:0; bottom:0; padding:28px 14px 12px; pointer-events:none; z-index:1;
+    background:linear-gradient(transparent,rgba(13,16,48,.85)); color:#fff;
+    font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+  }
+  .g-item.portrait { aspect-ratio:4/5; background:linear-gradient(160deg,var(--ndc-deep),var(--ndc-blue)); }
+  .g-item.portrait img { height:100%; object-fit:cover; object-position:top; }
+  .lightbox { position:fixed; inset:0; z-index:3000; background:rgba(6,8,28,.94); display:none; align-items:center; justify-content:center; padding:24px; cursor:zoom-out; }
+  .lightbox.open { display:flex; }
+  .lightbox img { max-width:100%; max-height:100%; object-fit:contain; border-radius:6px; box-shadow:0 20px 80px rgba(0,0,0,.6); }
+  .lightbox button { position:absolute; top:12px; right:18px; background:none; border:0; color:#fff; font-size:40px; line-height:1; cursor:pointer; }
+
+  /* ── Downloads ── */
+  .dl-card { display:flex; flex-direction:column; align-items:center; cursor:default; }
+  .dl-card p { flex:1; }
+  .dl-thumb { width:100%; height:210px; border-radius:8px; overflow:hidden; margin-bottom:16px; background:var(--off-white); }
+  .dl-thumb img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
+
+  /* ── Pledge band ── */
+  .pledge-band { background:linear-gradient(120deg,var(--dark) 0%,var(--ndc-deep) 60%,var(--ndc-blue) 100%); color:#fff; padding:0 5%; overflow:hidden; position:relative; }
+  .pledge-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1.5fr .8fr; gap:40px; align-items:end; min-height:540px; }
+  .pledge-copy { padding:80px 0; }
+  .pledge-copy blockquote { font-family:'Playfair Display',serif; font-size:clamp(22px,2.8vw,34px); line-height:1.35; font-weight:700; margin:12px 0 18px; border-left:4px solid var(--gold); padding-left:22px; }
+  .pledge-sign { font-family:'Bebas Neue',sans-serif; letter-spacing:3px; font-size:20px; color:var(--gold-light); margin-bottom:22px; }
+  .five-cs { list-style:none; display:flex; gap:8px; flex-wrap:wrap; margin:0 0 28px; padding:0; }
+  .five-cs li { border:1px solid rgba(201,168,76,.5); color:var(--gold-light); font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:6px 12px; border-radius:30px; }
+  .pledge-tag { margin-top:22px; color:var(--gold-light); font-style:italic; }
+  .pledge-figure { position:relative; align-self:end; display:flex; justify-content:center; }
+  .pledge-year {
+    position:absolute; left:50%; top:12%; transform:translateX(-50%);
+    font-family:'Bebas Neue',sans-serif; font-size:clamp(120px,16vw,220px); line-height:1; letter-spacing:4px;
+    color:transparent; -webkit-text-stroke:2px rgba(245,215,142,.45);
+  }
+  .pledge-figure img { position:relative; display:block; height:min(520px,78vw); width:auto; max-width:100%; filter:drop-shadow(0 14px 30px rgba(0,0,0,.45)); }
+
+  /* ── News cards with real images ── */
+  .news-card { display:block; text-decoration:none; color:inherit; }
+  .news-card-top::before { display:none; }
+  .news-card-top img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; }
+  .news-card-top img.pos-mid { object-position:center 38%; }
+  .news-tag { z-index:2; }
+
+  /* ── WhatsApp button (inline icon, no hotlinked image) ── */
+  .wa-float svg { width:32px; height:32px; display:block; }
+
+  /* ── Responsive for the additions ── */
+  @media (max-width:1100px) {
+    .agenda-tabs { flex-wrap:wrap; }
+    .agenda-tab { flex:1 0 22%; }
+  }
+  @media (max-width:900px) {
+    .agenda-content.mf-panel.active { grid-template-columns:1fr; }
+    .mf-head { min-height:0; flex-direction:row; align-items:center; flex-wrap:wrap; gap:12px; padding:20px; }
+    .mf-head .ic { width:34px; height:34px; }
+    .plan-block { grid-template-columns:1fr; padding:22px; gap:26px; margin-top:50px; }
+    .plan-cover { max-width:360px; }
+    .pillar-list { grid-template-columns:1fr; }
+    .flyer-pages { grid-template-columns:1fr; }
+    .vote-grid { grid-template-columns:1fr; gap:34px; }
+    .vote-poster { max-width:360px; margin:0 auto; }
+    .pledge-inner { grid-template-columns:1fr; min-height:0; }
+    .pledge-copy { padding:60px 0 10px; }
+    .pledge-figure img { height:420px; }
+  }
+  @media (max-width:600px) {
+    .agenda-tab { flex:1 0 30%; }
+    .gallery-grid { columns:2 140px; column-gap:10px; }
+    .g-item { margin-bottom:10px; }
+    .g-item figcaption { font-size:10px; padding:20px 8px 8px; letter-spacing:1px; }
+    .dl-thumb { height:180px; }
+  }
 </style>
 </head>
 <body>
+<!-- ICON SPRITE (generated line icons, used via <use href="#i-...">) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-health" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.300-9.500A5 5 0 0 1 12 8.600a5 5 0 0 1 9.300 2.900C19.500 16.400 12 21 12 21z"/><path d="M12 10.500v5M9.500 13h5"/></symbol>
+  <symbol id="i-edu" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.500V16c0 1.600 2.700 3 6 3s6-1.400 6-3v-4.500"/><path d="M22 9v6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></symbol>
+  <symbol id="i-road" viewBox="0 0 24 24"><path d="M8 3L4.500 21M16 3l3.500 18M12 4v3M12 10v4M12 17v3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.200"/><path d="M3 20c0-3.500 2.700-6 6-6s6 2.500 6 6"/><circle cx="17" cy="9" r="2.500"/><path d="M16.500 14c2.700 0 4.500 2 4.500 5"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.500 10v8M14.500 10v8M19 10v8M3 20h18"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.200"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 15c0-3-2.500-5-6-5 0 3 2.500 5 6 5z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+</svg>
+
 
 <!-- NAVBAR -->
 <nav id="navbar">
   <div class="nav-brand">
     <div class="nav-logo-box">
-      <img src="https://ndcnigeria.com/images/ndc-logo2.jpeg" width="100%" height="auto" alt="NDC Logo">
+      <img src="images/ndc-logo.jpg" width="420" height="543" alt="NDC logo">
     </div>
     <div>
       <div class="nav-name">Prince Chukwudi<br><span>Onyekwere — Mbaise 2027</span></div>
@@ -741,7 +945,8 @@
     <li><a href="#home">Home</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#pillars">Vision</a></li>
-    <li><a href="#agenda">Agenda</a></li>
+    <li><a href="#manifesto">Manifesto</a></li>
+    <li><a href="#vote">Vote</a></li>
     <li><a href="#journey">Journey</a></li>
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#news">News</a></li>
@@ -760,7 +965,8 @@
       <li><a href="#home" onclick="closeMenu()"><span>🏠 Home</span><span class="mob-icon">›</span></a></li>
       <li><a href="#about" onclick="closeMenu()"><span>👤 About Prince</span><span class="mob-icon">›</span></a></li>
       <li><a href="#pillars" onclick="closeMenu()"><span>🌟 Our Vision</span><span class="mob-icon">›</span></a></li>
-      <li><a href="#agenda" onclick="closeMenu()"><span>📋 Agenda</span><span class="mob-icon">›</span></a></li>
+      <li><a href="#manifesto" onclick="closeMenu()"><span>📋 Manifesto</span><span class="mob-icon">›</span></a></li>
+      <li><a href="#vote" onclick="closeMenu()"><span>🗳️ How to Vote</span><span class="mob-icon">›</span></a></li>
       <li><a href="#journey" onclick="closeMenu()"><span>🗺️ Journey</span><span class="mob-icon">›</span></a></li>
       <li><a href="#gallery" onclick="closeMenu()"><span>📸 Gallery</span><span class="mob-icon">›</span></a></li>
       <li><a href="#downloads" onclick="closeMenu()"><span>⬇️ Downloads</span><span class="mob-icon">›</span></a></li>
@@ -797,14 +1003,14 @@
       <p class="hero-slogan">"Service to Humanity, Building a Better Nigeria for All"</p>
       <div class="hero-buttons">
         <a href="#contact" class="btn-primary">🤝 Join the Movement</a>
-        <a href="#agenda" class="btn-outline">📋 View Agenda</a>
+        <a href="#manifesto" class="btn-outline">📋 Read the Manifesto</a>
       </div>
     </div>
     <div class="hero-photo-wrap">
       <div class="hero-photo-frame">
-        <img src="images/10001679561.png" alt="Prince Chukwudi Onyekwere">
+        <img class="hero-portrait" src="images/hero-prince.webp" width="820" height="978" fetchpriority="high" decoding="async" alt="Prince Chukwudi Onyekwere in red velvet traditional attire and red cap">
         <div class="ndc-logo-overlay">
-          <img src="https://ndcnigeria.com/images/ndc-logo2.jpeg" alt="NDC Logo">
+          <img src="images/ndc-logo.jpg" width="420" height="543" alt="NDC logo">
         </div>
       </div>
     </div>
@@ -832,8 +1038,8 @@
 <!-- ABOUT -->
 <section id="about">
   <div class="about-grid fade-in">
-    <div class="about-img-wrap">
-      <img src="images/1000158369.png" alt="Prince Chukwudi Onyekwere">
+    <div class="about-img-wrap about-card">
+      <img src="images/about-prince.webp" width="478" height="760" loading="lazy" decoding="async" alt="Prince Chukwudi Onyekwere in white traditional attire and red cap">
       <div class="about-img-badge">
         <strong>2027</strong>
         Your Voice in Abuja
@@ -846,10 +1052,11 @@
       <p class="about-bio">Prince Chukwudi Onyekwere is a visionary leader and dedicated son of the Ahiazu/Ezinihitte Mbaise Federal Constituency. Rooted deeply in the culture, values, and aspirations of the Mbaise people, he has dedicated his life to community development, public service, and the pursuit of meaningful progress for every ward in the constituency.</p>
       <p class="about-bio">With a distinguished professional background and a proven record of grassroots engagement — from youth empowerment initiatives to medical outreaches — Prince Chukwudi brings both intellectual depth and heartfelt commitment to his 2027 campaign for the House of Representatives.</p>
       <p class="about-bio">His candidacy under the <strong>Nigeria Democratic Congress (NDC)</strong> banner represents a fresh, community-driven approach to federal representation: accessible, accountable, and anchored in the real needs of the Mbaise people.</p>
+      <img class="constituency-art" src="images/art/constituency.svg" width="400" height="190" loading="lazy" alt="Ahiazu and Ezinihitte Mbaise: one federal constituency">
       <div class="about-stats">
-        <div class="stat-box"><div class="num">2</div><div class="lbl">LGA Coverage</div></div>
-        <div class="stat-box"><div class="num">100+</div><div class="lbl">Wards Engaged</div></div>
-        <div class="stat-box"><div class="num">2027</div><div class="lbl">Target Year</div></div>
+        <div class="stat-box"><div class="num">2</div><div class="lbl">LGAs, One Voice</div></div>
+        <div class="stat-box"><div class="num">9</div><div class="lbl">Policy Pillars</div></div>
+        <div class="stat-box"><div class="num">7</div><div class="lbl">Bills to Sponsor</div></div>
       </div>
     </div>
   </div>
@@ -860,14 +1067,14 @@
   <div style="max-width:1200px; margin:0 auto;">
     <div class="section-header fade-in">
       <div class="section-label">Our Vision</div>
-      <h2 class="section-title">Three Pillars of<br>Transformative Leadership</h2>
+      <h2 class="section-title">Guided by Three<br>Commitments</h2>
       <div class="divider"></div>
-      <p class="section-sub">Every commitment, every policy, every action is anchored in three foundational pillars that define what governance in Mbaise must look like.</p>
+      <p class="section-sub">Every commitment, every policy, every action is anchored in three foundations that define what representation for Ahiazu and Ezinihitte must look like.</p>
     </div>
     <div class="pillars-grid fade-in">
       <div class="pillar-card" style="--gradient:linear-gradient(90deg,#E0182D,#C9A84C)">
+        <img class="pillar-art" src="images/art/principle-service.svg" width="400" height="190" loading="lazy" alt="">
         <div class="pillar-num">01</div>
-        <div class="pillar-icon">🤲</div>
         <h3>Service to Humanity</h3>
         <p>Every citizen of Ahiazu and Ezinihitte Mbaise deserves dignity, opportunity, and access to essential services. Our legislative agenda begins with the people — their healthcare, education, and welfare are non-negotiable priorities.</p>
         <div class="pillar-tags">
@@ -877,19 +1084,19 @@
         </div>
       </div>
       <div class="pillar-card" style="--gradient:linear-gradient(90deg,#2B3FA0,#3D56C9)">
+        <img class="pillar-art" src="images/art/principle-building.svg" width="400" height="190" loading="lazy" alt="">
         <div class="pillar-num">02</div>
-        <div class="pillar-icon">🏗️</div>
         <h3>Building a Better Nigeria</h3>
         <p>Infrastructure, economic development, and institutional strengthening form the bedrock of a prosperous constituency. Prince Chukwudi will champion federal projects and investment that bring tangible, lasting change to Mbaise.</p>
         <div class="pillar-tags">
           <span class="pillar-tag">Infrastructure</span>
           <span class="pillar-tag">Economy</span>
-          <span class="pillar-tag">Agriculture</span>
+          <span class="pillar-tag">Security</span>
         </div>
       </div>
       <div class="pillar-card" style="--gradient:linear-gradient(90deg,#C9A84C,#2B3FA0)">
+        <img class="pillar-art" src="images/art/principle-generation.svg" width="400" height="190" loading="lazy" alt="">
         <div class="pillar-num">03</div>
-        <div class="pillar-icon">🌱</div>
         <h3>Empowering the Next Generation</h3>
         <p>The youth and women of Mbaise are not tomorrow's leaders — they are today's. Through skills acquisition, enterprise development, and legislative representation, we are building an inclusive constituency for all.</p>
         <div class="pillar-tags">
@@ -902,45 +1109,153 @@
   </div>
 </section>
 
-<!-- AGENDA -->
-<section id="agenda">
+<!-- MANIFESTO -->
+<section id="manifesto">
   <div class="agenda-inner">
     <div class="section-header fade-in">
-      <div class="section-label">Legislative Blueprint</div>
-      <h2 class="section-title">Priority Agenda for<br>Ahiazu / Ezinihitte Mbaise</h2>
+      <div class="section-label">The Manifesto</div>
+      <h2 class="section-title">The Onyekwere Plan<br>for Ahiazu / Ezinihitte</h2>
       <div class="divider"></div>
-      <p class="section-sub">A clear, constituency-specific roadmap of the bills and interventions Prince Chukwudi will champion in the Federal House of Representatives.</p>
+      <p class="section-sub">Purposeful leadership · Effective representation · Sustainable development. These are the commitments Prince Chukwudi will carry to the House of Representatives.</p>
     </div>
     <div class="fade-in">
       <div class="agenda-tabs">
-        <button class="agenda-tab active" onclick="switchTab(this,'tab-infra')">🏗️ Infrastructure</button>
-        <button class="agenda-tab" onclick="switchTab(this,'tab-youth')">👥 Youth & Women</button>
-        <button class="agenda-tab" onclick="switchTab(this,'tab-agric')">🌾 Agriculture</button>
-        <button class="agenda-tab" onclick="switchTab(this,'tab-security')">🛡️ Security</button>
+        <button class="agenda-tab active" onclick="switchTab(this,'tab-health')">Healthcare</button>
+        <button class="agenda-tab" onclick="switchTab(this,'tab-edu')">Education</button>
+        <button class="agenda-tab" onclick="switchTab(this,'tab-security')">Security</button>
+        <button class="agenda-tab" onclick="switchTab(this,'tab-infra')">Infrastructure</button>
+        <button class="agenda-tab" onclick="switchTab(this,'tab-economy')">Economy</button>
+        <button class="agenda-tab" onclick="switchTab(this,'tab-women')">Women &amp; Youth</button>
+        <button class="agenda-tab" onclick="switchTab(this,'tab-rep')">Representation</button>
       </div>
-      <div id="tab-infra" class="agenda-content active">
-        <div class="agenda-item"><div class="agenda-icon">🛣️</div><h4>Federal Road Rehabilitation Bill</h4><p>Sponsor legislation to prioritize rehabilitation of the Owerri-Okigwe road and rural feeder roads across all wards in Ahiazu and Ezinihitte Mbaise.</p></div>
-        <div class="agenda-item"><div class="agenda-icon">💡</div><h4>Rural Electrification Advocacy</h4><p>Champion rural electrification projects through the REA to bring stable power supply to underserved communities in the constituency.</p></div>
-        <div class="agenda-item"><div class="agenda-icon">🚿</div><h4>Water & Sanitation Projects</h4><p>Push for federal allocation and implementation of clean water schemes for rural wards currently relying on unsafe water sources.</p></div>
-        <div class="agenda-item"><div class="agenda-icon">🏥</div><h4>Healthcare Facility Upgrade</h4><p>Secure federal health grants to upgrade primary health care centres across the constituency with modern equipment and trained personnel.</p></div>
+
+      <div id="tab-health" class="agenda-content mf-panel active">
+        <div class="mf-head"><svg class="ic"><use href="#i-health"/></svg><h3>Healthcare Development</h3><span>6 commitments</span></div>
+        <ul class="mf-list">
+          <li>Emergency healthcare centres, modern diagnostic centres and a coordinated national <strong>ambulance and rescue service</strong>.</li>
+          <li>Bills to place <strong>AEDs</strong> in public facilities and teach <strong>CPR</strong> in schools and workplaces.</li>
+          <li><strong>24/7 online medical consultations</strong> with doctors in Nigeria and abroad, including the USA, UK and Cuba.</li>
+          <li><strong>Solar power</strong> for health centres and general hospitals so they never go dark.</li>
+          <li>Better pay and <strong>interest-free vehicle loans</strong> for healthcare workers.</li>
+          <li>A <strong>healthcare development contribution</strong> from banks, shipping and telecom companies to fund facilities, equipment and sanitary pad production.</li>
+        </ul>
       </div>
-      <div id="tab-youth" class="agenda-content">
-        <div class="agenda-item"><div class="agenda-icon">💼</div><h4>Youth Enterprise Support Fund</h4><p>Establish and advocate for a constituency-focused SME fund to provide capital access, mentorship, and market linkages for young entrepreneurs in Mbaise.</p></div>
-        <div class="agenda-item"><div class="agenda-icon">👩‍🎓</div><h4>Scholarship & Educational Grants</h4><p>Create a structured annual scholarship programme for students from Ahiazu and Ezinihitte Mbaise at federal universities and polytechnics.</p></div>
-        <div class="agenda-item"><div class="agenda-icon">🎭</div><h4>Arts, Sports & Culture Development</h4><p>Sponsor bills recognizing and funding the cultural heritage, arts, and grassroots sports development in the Mbaise Federal Constituency.</p></div>
-        <div class="agenda-item"><div class="agenda-icon">♀️</div><h4>Women Inclusion & Economic Empowerment</h4><p>Advocate for gender-responsive budgeting and legislative frameworks that ensure women in Mbaise are active participants in the formal economy.</p></div>
+
+      <div id="tab-edu" class="agenda-content mf-panel">
+        <div class="mf-head"><svg class="ic"><use href="#i-edu"/></svg><h3>Education &amp; Skills</h3><span>5 commitments</span></div>
+        <ul class="mf-list">
+          <li>Modernise <strong>Ahiara Technical College</strong> to international standards, with AI and digital technology.</li>
+          <li>Renovate dilapidated primary and secondary schools.</li>
+          <li><strong>WAEC, NECO and JAMB registration support</strong> for indigent students.</li>
+          <li>Sponsor <strong>20 youths for AI training abroad</strong>, plus scholarships for deserving students.</li>
+          <li>Technical and vocational training for youths in <strong>China and Japan</strong>.</li>
+        </ul>
       </div>
-      <div id="tab-agric" class="agenda-content">
-        <div class="agenda-item"><div class="agenda-icon">🌱</div><h4>Smallholder Farmer Support</h4><p>Facilitate access to NIRSAL and CBN intervention funds for smallholder farmers in Mbaise, with particular focus on root crops and cassava processing.</p></div>
-        <div class="agenda-item"><div class="agenda-icon">🏭</div><h4>Agro-Processing Industrial Hub</h4><p>Champion the establishment of a federal agro-processing hub in the constituency to add value to local agricultural produce and create thousands of jobs.</p></div>
-        <div class="agenda-item"><div class="agenda-icon">🌊</div><h4>Irrigation & Modern Farming Infrastructure</h4><p>Secure federal irrigation projects to enable year-round farming and reduce dependency on seasonal rainfall for food production.</p></div>
-        <div class="agenda-item"><div class="agenda-icon">📦</div><h4>Agricultural Supply Chain Development</h4><p>Work with relevant federal agencies to develop storage, logistics, and market access infrastructure for farmers across the constituency.</p></div>
+
+      <div id="tab-security" class="agenda-content mf-panel">
+        <div class="mf-head"><svg class="ic"><use href="#i-shield"/></svg><h3>Security &amp; Public Safety</h3><span>2 commitments</span></div>
+        <ul class="mf-list">
+          <li><strong>Drone-powered surveillance</strong> in partnership with government security agencies.</li>
+          <li>Affordable vehicle loans for security personnel at <strong>zero interest, repayable over 15 years</strong>.</li>
+        </ul>
       </div>
-      <div id="tab-security" class="agenda-content">
-        <div class="agenda-item"><div class="agenda-icon">🏛️</div><h4>Community Policing Legislation</h4><p>Advocate for robust community policing frameworks that incorporate traditional institutions and local knowledge to enhance security in Mbaise.</p></div>
-        <div class="agenda-item"><div class="agenda-icon">📡</div><h4>Security Technology Initiative</h4><p>Champion federal investment in surveillance, emergency response infrastructure, and coordination between security agencies in the constituency.</p></div>
-        <div class="agenda-item"><div class="agenda-icon">🤝</div><h4>Conflict Resolution & Peace Building</h4><p>Sponsor legislation that codifies and funds community-level conflict resolution mechanisms, leveraging traditional leaders and institutions.</p></div>
-        <div class="agenda-item"><div class="agenda-icon">🏠</div><h4>IDPs & Vulnerable Persons Support</h4><p>Ensure federal welfare provisions reach internally displaced persons and vulnerable populations across the Ahiazu/Ezinihitte Mbaise constituency.</p></div>
+
+      <div id="tab-infra" class="agenda-content mf-panel">
+        <div class="mf-head"><svg class="ic"><use href="#i-road"/></svg><h3>Infrastructure &amp; Community</h3><span>3 commitments</span></div>
+        <ul class="mf-list">
+          <li>Rehabilitate <strong>four major markets each</strong> in Ahiazu and Ezinihitte.</li>
+          <li>Attract federal intervention for <strong>quality road reconstruction</strong> across the constituency.</li>
+          <li>Sponsor a bill for a <strong>food bank in every local government area</strong> in Nigeria.</li>
+        </ul>
+      </div>
+
+      <div id="tab-economy" class="agenda-content mf-panel">
+        <div class="mf-head"><svg class="ic"><use href="#i-chart"/></svg><h3>Economic Reforms &amp; Affordability</h3><span>2 commitments</span></div>
+        <ul class="mf-list">
+          <li>Propose a <strong>1% tax on net worth above ₦50 billion</strong>.</li>
+          <li>Affordable telecoms, including a proposed <strong>₦10,000 flat-rate monthly data</strong> subscription.</li>
+        </ul>
+      </div>
+
+      <div id="tab-women" class="agenda-content mf-panel">
+        <div class="mf-head"><svg class="ic"><use href="#i-people"/></svg><h3>Women &amp; Youth Empowerment</h3><span>3 commitments</span></div>
+        <ul class="mf-list">
+          <li><strong>Business grants</strong> for market women and female entrepreneurs.</li>
+          <li>More youth jobs through <strong>international skills programmes</strong> and federal employment.</li>
+          <li>A bill for <strong>free sanitary pads</strong> for teenage girls in public schools.</li>
+        </ul>
+      </div>
+
+      <div id="tab-rep" class="agenda-content mf-panel">
+        <div class="mf-head"><svg class="ic"><use href="#i-bank"/></svg><h3>Political Representation</h3><span>1 commitment</span></div>
+        <ul class="mf-list">
+          <li>Facilitate <strong>government appointments and board memberships</strong> for qualified indigenes of Ahiazu and Ezinihitte, on merit.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="plan-block fade-in">
+      <div class="plan-cover">
+        <a href="images/posters/plan-cover.webp" data-lb="images/posters/plan-cover.webp" aria-label="View the plan cover full size">
+          <img src="images/posters/plan-cover.webp" width="900" height="1200" loading="lazy" decoding="async" alt="The Onyekwere plan for Federal Representation, 2027 to 2031, with the nine pillars of the agenda">
+        </a>
+      </div>
+      <div class="plan-body">
+        <div class="section-label">The Plan, 2027–2031</div>
+        <h3>Nine pillars. One voice.<br>One constituency.</h3>
+        <ol class="pillar-list">
+          <li>Education, technology and human capital</li>
+          <li>Healthcare and emergency medical services</li>
+          <li>Sustainable healthcare financing</li>
+          <li>Technology-driven security and safety</li>
+          <li>Federal roads and rural development</li>
+          <li>Youth empowerment, skills and jobs</li>
+          <li>Women's economic empowerment</li>
+          <li>Digital access and affordable internet</li>
+          <li>Social welfare, food security, menstrual health</li>
+        </ol>
+        <p class="plan-extra">Also in the plan: fair share in federal appointments and jobs · the seven bills I will sponsor · how to judge me in 2031 · our covenant with Ahiazu &amp; Ezinihitte.</p>
+        <div class="plan-actions">
+          <a class="btn-primary" href="downloads/Onyekwere-2027-Manifesto.pdf" download><svg class="ic ic-sm"><use href="#i-download"/></svg> Download the Manifesto (PDF)</a>
+          <a class="btn-ghost" href="#flyer-pages">Read it here</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flyer-pages fade-in" id="flyer-pages">
+      <figure data-lb="images/manifesto/flyer-page-1.webp">
+        <img src="images/manifesto/flyer-page-1.webp" width="900" height="1165" loading="lazy" decoding="async" alt="Manifesto flyer, page 1: healthcare development and education and skills">
+        <figcaption>Page 1 · Healthcare &amp; Education</figcaption>
+      </figure>
+      <figure data-lb="images/manifesto/flyer-page-2.webp">
+        <img src="images/manifesto/flyer-page-2.webp" width="900" height="1165" loading="lazy" decoding="async" alt="Manifesto flyer, page 2: security, infrastructure, economy, women and youth, and the pledge">
+        <figcaption>Page 2 · Security, Economy &amp; Pledge</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- VOTE -->
+<section id="vote">
+  <div class="vote-grid">
+    <div class="vote-poster fade-in" data-lb="images/posters/poster-ndc-ticket.webp">
+      <img src="images/posters/poster-ndc-ticket.webp" width="832" height="1248" loading="lazy" decoding="async" alt="NDC campaign poster: the party ticket with Prince Chukwudi Onyekwere for House of Representatives">
+    </div>
+    <div class="vote-copy fade-in">
+      <div class="section-label">Election Day</div>
+      <h2 class="section-title">On the Ballot,<br>Look for the Raised Hand</h2>
+      <div class="divider"></div>
+      <ol class="vote-steps">
+        <li><span>Find the <strong>NDC</strong> logo: the raised hand making the V sign, in the blue box.</span></li>
+        <li><span>Place your <strong>thumbprint in the box beside it</strong>.</span></li>
+        <li><span>Tell your family, your neighbours and your ward: <strong>Yes, God can.</strong></span></li>
+      </ol>
+      <div class="ballot-card" data-lb="images/ballot-guide.webp">
+        <img src="images/ballot-guide.webp" width="900" height="853" loading="lazy" decoding="async" alt="Sample ballot illustration with the NDC logo and a thumbprint in the box beside it">
+        <small>Illustration only. The official ballot paper lists every registered party.</small>
+      </div>
+      <div class="hero-buttons" style="margin-top:26px;">
+        <a href="#contact" class="btn-primary">🤝 Pledge My Support</a>
       </div>
     </div>
   </div>
@@ -957,7 +1272,7 @@
     <div class="timeline fade-in">
       <div class="tl-item">
         <div class="tl-content">
-          <div class="tl-year">Early Life</div>
+          <div class="tl-year"><svg class="ic ic-sm"><use href="#i-home"/></svg> Early Life</div>
           <h4>Roots in Mbaise</h4>
           <p>Born and raised in the heart of Mbaise, Prince Chukwudi Onyekwere developed a deep connection to the land, culture, and aspirations of his people from an early age.</p>
         </div>
@@ -965,23 +1280,23 @@
       </div>
       <div class="tl-item">
         <div class="tl-content">
-          <div class="tl-year">Education</div>
-          <h4>Academic & Professional Formation</h4>
+          <div class="tl-year"><svg class="ic ic-sm"><use href="#i-edu"/></svg> Education</div>
+          <h4>Academic &amp; Professional Formation</h4>
           <p>Pursued rigorous academic formation, developing expertise and professional skills that would later anchor his approach to public service, community development, and legislative work.</p>
         </div>
         <div class="tl-dot"></div>
       </div>
       <div class="tl-item">
         <div class="tl-content">
-          <div class="tl-year">Professional Career</div>
-          <h4>Building Expertise & Networks</h4>
+          <div class="tl-year"><svg class="ic ic-sm"><use href="#i-briefcase"/></svg> Professional Career</div>
+          <h4>Building Expertise &amp; Networks</h4>
           <p>Established himself as a respected professional, building extensive networks across sectors and gaining critical insight into the systems and policies that govern Nigeria's development trajectory.</p>
         </div>
         <div class="tl-dot"></div>
       </div>
       <div class="tl-item">
         <div class="tl-content">
-          <div class="tl-year">Community Service</div>
+          <div class="tl-year"><svg class="ic ic-sm"><use href="#i-people"/></svg> Community Service</div>
           <h4>Giving Back to Mbaise</h4>
           <p>Initiated and supported numerous philanthropic interventions — from medical outreaches and scholarship programmes to youth empowerment projects — directly impacting lives across Ahiazu and Ezinihitte Mbaise.</p>
         </div>
@@ -989,7 +1304,7 @@
       </div>
       <div class="tl-item">
         <div class="tl-content">
-          <div class="tl-year">2025–Present</div>
+          <div class="tl-year"><svg class="ic ic-sm"><use href="#i-flag"/></svg> 2025–Present</div>
           <h4>The Campaign Begins</h4>
           <p>Formally launched his 2027 campaign under the NDC platform, engaging delegates, party stakeholders, and constituents across all wards with a bold, constituency-first vision for federal representation.</p>
         </div>
@@ -997,7 +1312,7 @@
       </div>
       <div class="tl-item">
         <div class="tl-content" style="border:2px solid var(--gold); background:linear-gradient(135deg,#FFF9EC,var(--white));">
-          <div class="tl-year" style="color:var(--gold);">2027 → 🎯</div>
+          <div class="tl-year" style="color:var(--gold);"><svg class="ic ic-sm"><use href="#i-target"/></svg> 2027 →</div>
           <h4>House of Representatives</h4>
           <p>The destination: carrying the voice, needs, and aspirations of the Ahiazu/Ezinihitte Mbaise Federal Constituency to the floor of the National Assembly — with resolve, integrity, and purpose.</p>
         </div>
@@ -1011,7 +1326,7 @@
 <section id="gallery">
   <div style="max-width:1200px; margin:0 auto;">
     <div class="section-header fade-in">
-      <div class="section-label">Media & Gallery</div>
+      <div class="section-label">Media &amp; Gallery</div>
       <h2 class="section-title" style="color:var(--white)">On the Ground,<br>With the People</h2>
       <div class="divider" style="background:linear-gradient(90deg,var(--gold),var(--ndc-red));"></div>
     </div>
@@ -1019,25 +1334,89 @@
       <button class="g-btn active" onclick="filterGallery(this,'all')">All</button>
       <button class="g-btn" onclick="filterGallery(this,'community')">Community</button>
       <button class="g-btn" onclick="filterGallery(this,'party')">Party Events</button>
-      <button class="g-btn" onclick="filterGallery(this,'outreach')">Outreach</button>
+      <button class="g-btn" onclick="filterGallery(this,'posters')">Posters</button>
+      <button class="g-btn" onclick="filterGallery(this,'portraits')">Portraits</button>
     </div>
     <div class="gallery-grid fade-in">
-      <div class="g-item" data-cat="community">
-        <img src="" alt="Prince Chukwudi - Official Portrait">
+
+      <figure class="g-item" data-cat="community" data-lb="images/gallery/community-crowd.jpg">
+        <img src="images/gallery/community-crowd.jpg" width="720" height="405" loading="lazy" decoding="async" alt="A large community gathering in Mbaise">
+        <figcaption>Community gathering</figcaption>
         <div class="g-overlay"><span>🔍</span></div>
-      </div>
-      <div class="g-item" data-cat="party" style="background:var(--ndc-deep); display:flex; align-items:center; justify-content:center; padding:20px;">
-        <img src="" alt="NDC Logo — Service to the People" style="object-fit:contain; max-height:100%;">
+      </figure>
+
+      <figure class="g-item portrait" data-cat="portraits" data-lb="images/hero-prince.webp">
+        <img src="images/hero-prince.webp" width="820" height="978" loading="lazy" decoding="async" alt="Portrait of Prince Chukwudi Onyekwere in red velvet attire">
+        <figcaption>Portrait</figcaption>
         <div class="g-overlay"><span>🔍</span></div>
-      </div>
-      <div class="g-item" data-cat="community" style="background:rgba(43,63,160,0.3)">
-        <div class="g-placeholder"><div class="icon">📸</div><p>More photos<br>coming soon</p></div>
-        <div class="g-overlay"><span>➕</span></div>
-      </div>
-      <div class="g-item" data-cat="outreach" style="background:rgba(201,168,76,0.1)">
-        <div class="g-placeholder"><div class="icon">🎥</div><p>Campaign video<br>gallery</p></div>
-        <div class="g-overlay"><span>▶</span></div>
-      </div>
+      </figure>
+
+      <figure class="g-item" data-cat="posters" data-lb="images/posters/poster-vote-ndc-2027.webp">
+        <img src="images/posters/poster-vote-ndc-2027.webp" width="900" height="1161" loading="lazy" decoding="async" alt="Campaign poster: Ahiazu / Ezinihitte 2027, Yes God Can">
+        <figcaption>Campaign poster</figcaption>
+        <div class="g-overlay"><span>🔍</span></div>
+      </figure>
+
+      <figure class="g-item" data-cat="party" data-lb="images/gallery/party-imo-welcome.jpg">
+        <img src="images/gallery/party-imo-welcome.jpg" width="310" height="163" loading="lazy" decoding="async" alt="NDC Imo State members at a welcome and harmonisation meeting">
+        <figcaption>NDC Imo State meeting</figcaption>
+        <div class="g-overlay"><span>🔍</span></div>
+      </figure>
+
+      <figure class="g-item" data-cat="posters" data-lb="images/posters/poster-obi-onyekwere-wide.webp">
+        <img src="images/posters/poster-obi-onyekwere-wide.webp" width="1200" height="686" loading="lazy" decoding="async" alt="Wide NDC campaign poster for the presidential candidate and Prince Chukwudi Onyekwere">
+        <figcaption>NDC campaign poster</figcaption>
+        <div class="g-overlay"><span>🔍</span></div>
+      </figure>
+
+      <figure class="g-item" data-cat="community" data-lb="images/gallery/community-women.jpg">
+        <img src="images/gallery/community-women.jpg" width="275" height="183" loading="lazy" decoding="async" alt="Women's group celebrating in colourful wrappers">
+        <figcaption>Women's group</figcaption>
+        <div class="g-overlay"><span>🔍</span></div>
+      </figure>
+
+      <figure class="g-item" data-cat="posters" data-lb="images/posters/poster-nke-a-bu-nke-anyi.webp">
+        <img src="images/posters/poster-nke-a-bu-nke-anyi.webp" width="719" height="1080" loading="lazy" decoding="async" alt="Campaign poster in Igbo: Nke a bu nke anyi">
+        <figcaption>Nke a bụ nke anyị</figcaption>
+        <div class="g-overlay"><span>🔍</span></div>
+      </figure>
+
+      <figure class="g-item" data-cat="party" data-lb="images/gallery/party-outreach.jpg">
+        <img src="images/gallery/party-outreach.jpg" width="259" height="194" loading="lazy" decoding="async" alt="Supporters gathered indoors beneath an NDC banner">
+        <figcaption>Party outreach</figcaption>
+        <div class="g-overlay"><span>🔍</span></div>
+      </figure>
+
+      <figure class="g-item" data-cat="posters" data-lb="images/posters/poster-will-be-ok.webp">
+        <img src="images/posters/poster-will-be-ok.webp" width="900" height="1160" loading="lazy" decoding="async" alt="Campaign poster: Ahiazu / Ezinihitte will be OK, Yes God Can">
+        <figcaption>Will be OK</figcaption>
+        <div class="g-overlay"><span>🔍</span></div>
+      </figure>
+
+      <figure class="g-item portrait" data-cat="portraits" data-lb="images/prince-full.webp">
+        <img src="images/prince-full.webp" width="478" height="1529" loading="lazy" decoding="async" alt="Prince Chukwudi Onyekwere standing in white traditional attire and red cap">
+        <figcaption>Full-length portrait</figcaption>
+        <div class="g-overlay"><span>🔍</span></div>
+      </figure>
+
+      <figure class="g-item" data-cat="posters" data-lb="images/posters/poster-yes-god-can.webp">
+        <img src="images/posters/poster-yes-god-can.webp" width="832" height="1248" loading="lazy" decoding="async" alt="Campaign poster: Vote Prince Chukwudi Onyekwere for House of Representatives">
+        <figcaption>Vote poster</figcaption>
+        <div class="g-overlay"><span>🔍</span></div>
+      </figure>
+
+      <figure class="g-item" data-cat="posters" data-lb="images/posters/poster-obi-onyekwere.webp">
+        <img src="images/posters/poster-obi-onyekwere.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Campaign poster with the presidential candidate and Prince Chukwudi Onyekwere in red velvet attire">
+        <figcaption>NDC campaign poster</figcaption>
+        <div class="g-overlay"><span>🔍</span></div>
+      </figure>
+
+      <figure class="g-item" data-cat="posters" data-lb="images/posters/poster-green-2027.webp">
+        <img src="images/posters/poster-green-2027.webp" width="896" height="1119" loading="lazy" decoding="async" alt="Green 2027 campaign poster for Prince Chukwudi Onyekwere">
+        <figcaption>2027 poster</figcaption>
+        <div class="g-overlay"><span>🔍</span></div>
+      </figure>
+
     </div>
   </div>
 </section>
@@ -1053,20 +1432,46 @@
     </div>
     <div class="downloads-grid fade-in">
       <div class="dl-card">
-        <div class="dl-icon"><img src="images/1000165263.png" width="80px" height="80px" alt="Click to Download"></div>
+        <div class="dl-thumb"><img src="images/posters/poster-vote-ndc-2027.webp" width="900" height="1161" loading="lazy" decoding="async" alt="Campaign poster preview"></div>
         <h4>Campaign Poster</h4>
         <p>High-resolution printable poster featuring the NDC logo and candidate portrait.</p>
-        <button class="dl-btn">⬇ Download</button>
+        <a class="dl-btn" href="downloads/Onyekwere-2027-Campaign-Poster.jpg" download>⬇ Download</a>
       </div>
-      
-  
       <div class="dl-card">
-        <div class="dl-icon"><img src="images/1000167956.png" width="80px" height="80px" alt="Click to Download"></div>
+        <div class="dl-thumb"><img src="images/posters/poster-yes-god-can.webp" width="832" height="1248" loading="lazy" decoding="async" alt="Digital flyer preview"></div>
         <h4>Digital Flyer Pack</h4>
-        <p>Social media optimized flyers for Facebook, Instagram, and Twitter sharing.</p>
-        <button class="dl-btn" >
- ⬇ Download</button>
+        <p>Nine ready-to-share posters and flyers for WhatsApp, Facebook, Instagram and X (ZIP).</p>
+        <a class="dl-btn" href="downloads/Onyekwere-2027-Flyer-Pack.zip" download>⬇ Download</a>
       </div>
+      <div class="dl-card">
+        <div class="dl-thumb"><img src="images/manifesto/flyer-page-1.webp" width="900" height="1165" loading="lazy" decoding="async" alt="Manifesto preview"></div>
+        <h4>Manifesto (PDF)</h4>
+        <p>The two-page plan: healthcare, education, security, infrastructure, the economy, women and youth.</p>
+        <a class="dl-btn" href="downloads/Onyekwere-2027-Manifesto.pdf" download>⬇ Download</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLEDGE -->
+<section id="pledge" class="pledge-band">
+  <div class="pledge-inner">
+    <div class="pledge-copy fade-in">
+      <div class="section-label" style="color:var(--gold);">My Pledge to You</div>
+      <blockquote>“I will represent you with courage, integrity and diligence, consult regularly with traditional rulers, community leaders, youths and women, and pursue every federal project our people are owed.”</blockquote>
+      <div class="pledge-sign">Prince Chukwudi Onyekwere</div>
+      <ul class="five-cs">
+        <li>Compassion</li><li>Competence</li><li>Capacity</li><li>Character</li><li>Credibility</li>
+      </ul>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">🤝 Join the Movement</a>
+        <a href="#manifesto" class="btn-outline">📋 Read the Plan</a>
+      </div>
+      <p class="pledge-tag">Our time for progress is now! Yes, God can.</p>
+    </div>
+    <div class="pledge-figure fade-in">
+      <span class="pledge-year" aria-hidden="true">2027</span>
+      <img src="images/prince-full.webp" width="478" height="1529" loading="lazy" decoding="async" alt="Prince Chukwudi Onyekwere standing in white traditional attire and red cap">
     </div>
   </div>
 </section>
@@ -1080,45 +1485,45 @@
         <h2 class="section-title">News &amp; Campaign<br>Updates</h2>
         <div class="divider"></div>
       </div>
-      <a href="#" class="btn-outline" style="color:var(--ndc-blue); border-color:var(--ndc-blue); padding:12px 24px; font-size:12px;">All Updates →</a>
+      <a href="#contact" class="btn-outline" style="color:var(--ndc-blue); border-color:var(--ndc-blue); padding:12px 24px; font-size:12px;">Get Updates →</a>
     </div>
     <div class="news-grid fade-in">
-      <div class="news-card">
+      <a class="news-card" href="downloads/Onyekwere-2027-Manifesto.pdf" download>
         <div class="news-card-top">
-          <span>📣</span>
-          <div class="news-tag">Announcement</div>
+          <img src="images/posters/plan-cover.webp" width="900" height="1200" loading="lazy" decoding="async" alt="">
+          <div class="news-tag">Manifesto</div>
         </div>
         <div class="news-body">
-          <div class="news-date">May 2026</div>
-          <h4>Prince Chukwudi Officially Declares for 2027 House of Reps Race</h4>
-          <p>In a landmark declaration ceremony attended by party stakeholders and community leaders, Prince Chukwudi Onyekwere formally announces his candidacy.</p>
-          <div class="news-more">Read more →</div>
+          <div class="news-date">2027 Campaign</div>
+          <h4>The Onyekwere Plan for Federal Representation, 2027–2031</h4>
+          <p>Nine pillars from education and healthcare to security, roads, jobs and digital access, with seven bills to sponsor and a promise to be judged by what reaches every household.</p>
+          <div class="news-more">Download the plan →</div>
         </div>
-      </div>
-      <div class="news-card">
+      </a>
+      <a class="news-card" href="#vote">
         <div class="news-card-top">
-          <span>🤝</span>
-          <div class="news-tag">Community</div>
+          <img class="pos-mid" src="images/posters/poster-ndc-ticket.webp" width="832" height="1248" loading="lazy" decoding="async" alt="">
+          <div class="news-tag">Campaign</div>
         </div>
         <div class="news-body">
-          <div class="news-date">April 2026</div>
-          <h4>Medical Outreach Reaches Over 500 Beneficiaries in Ezinihitte Mbaise</h4>
-          <p>In a powerful demonstration of his commitment to service, the candidate organized a free medical outreach programme across three communities.</p>
-          <div class="news-more">Read more →</div>
+          <div class="news-date">2027 Campaign</div>
+          <h4>One ticket, one purpose: standing with the NDC</h4>
+          <p>Prince Chukwudi Onyekwere campaigns for the House of Representatives on the NDC platform, alongside the party's national ticket.</p>
+          <div class="news-more">See how to vote →</div>
         </div>
-      </div>
-      <div class="news-card">
+      </a>
+      <a class="news-card" href="#manifesto">
         <div class="news-card-top">
-          <span>🏛️</span>
-          <div class="news-tag">Party</div>
+          <img src="images/manifesto/flyer-page-1.webp" width="900" height="1165" loading="lazy" decoding="async" alt="">
+          <div class="news-tag">Policy</div>
         </div>
         <div class="news-body">
-          <div class="news-date">March 2026</div>
-          <h4>NDC Ward Executives Give Unanimous Backing to Prince Chukwudi's Campaign</h4>
-          <p>Ward-level executives across Ahiazu local government formally endorsed the candidacy of Prince Chukwudi Onyekwere for the 2027 primaries.</p>
-          <div class="news-more">Read more →</div>
+          <div class="news-date">2027 Campaign</div>
+          <h4>Healthcare and education come first</h4>
+          <p>Emergency healthcare centres, solar-powered hospitals, a modernised Ahiara Technical College and exam-registration support for indigent students lead the commitments.</p>
+          <div class="news-more">Read the commitments →</div>
         </div>
-      </div>
+      </a>
     </div>
   </div>
 </section>
@@ -1246,7 +1651,7 @@
       </div>
       <p>NDC Candidate for House of Representatives 2027<br>Ahiazu / Ezinihitte Mbaise Federal Constituency<br><em>"Service to Humanity, Building a Better Nigeria for All"</em></p>
       <div style="display:flex; align-items:center; gap:10px;">
-        <img src="https://ndcnigeria.com/images/ndc-logo2.jpeg" alt="NDC" style="width:60px; height:40px; border-radius:5px; object-fit:contain; background:white; padding:2px;">
+        <img src="images/ndc-logo.jpg" width="420" height="543" alt="NDC" style="width:44px; height:57px; border-radius:5px; object-fit:contain; background:white; padding:2px;">
         <span style="color:var(--gold); font-family:'Bebas Neue'; font-size:16px; letter-spacing:2px;">NDC · 2027</span>
       </div>
     </div>
@@ -1256,7 +1661,7 @@
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About Prince</a></li>
         <li><a href="#pillars">Our Vision</a></li>
-        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#manifesto">Manifesto</a></li>
         <li><a href="#journey">Journey</a></li>
       </ul>
     </div>
@@ -1286,7 +1691,7 @@
 </footer>
 
 <!-- FLOATING WHATSAPP -->
-<a href="https://wa.me/2347031896999?text=Hello%2C%20I%20want%20to%20support%20Prince%20Chukwudi%20Onyekwere%20for%202027!" class="wa-float" target="_blank" title="Chat on WhatsApp"><img src="https://png.pngtree.com/png-vector/20221018/ourmid/pngtree-whatsapp-icon-new-png-image_6315990.png" width="56px" height="56px"></a>
+<a href="https://wa.me/2347031896999?text=Hello%2C%20I%20want%20to%20support%20Prince%20Chukwudi%20Onyekwere%20for%202027!" class="wa-float" target="_blank" rel="noopener" title="Chat on WhatsApp" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.800 3 3 8.700 3 15.800c0 2.500.7 4.800 2 6.800L3.400 29l6.600-1.700c1.900 1 4 1.600 6 1.600 7.200 0 13-5.700 13-12.800S23.200 3 16 3z"/><path fill="#25D366" d="M21.600 18.600c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.300-.5-2.500-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.300c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.2.200 2.200 3.400 5.400 4.700 3 1.200 3 .8 3.600.8.600-.1 1.900-.8 2.200-1.500.3-.7.3-1.400.2-1.500-.1-.2-.3-.3-.6-.4z"/></svg></a>
 
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
@@ -1460,6 +1865,34 @@ window.addEventListener('scroll', () => {
 });
 
 updateActiveNav();
+
+// ── Lightbox: click any element with data-lb to view it full size ──
+(function () {
+  const lb = document.createElement('div');
+  lb.className = 'lightbox';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-label', 'Image viewer');
+  lb.innerHTML = '<button type="button" aria-label="Close">&times;</button><img alt="">';
+  document.body.appendChild(lb);
+  const img = lb.querySelector('img');
+  function closeLb() {
+    lb.classList.remove('open');
+    img.removeAttribute('src');
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+  }
+  document.addEventListener('click', function (e) {
+    const t = e.target.closest('[data-lb]');
+    if (!t) return;
+    e.preventDefault();
+    const inner = t.querySelector('img');
+    img.src = t.getAttribute('data-lb');
+    img.alt = inner ? inner.alt : '';
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  lb.addEventListener('click', closeLb);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+})();
 </script>
 </body>
 </html>
